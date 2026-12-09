@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{91D424B3-D523-4D94-8796-107DC24E8B33}") = "GTFOImprovedBloodDoors", "GTFOImprovedBloodDoors\GTFOImprovedBloodDoors.csproj", "{EBF07B0D-5F07-47AD-95B8-9B1DA69E6E5E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{5B92992E-C6F4-4AD7-BCA6-4DBE2B1364BD}"
+	ProjectSection(SolutionItems) = preProject
+		GameFolder.props = GameFolder.props
+		Dependencies.props = Dependencies.props
+		README.md = README.md
+		CHANGELOG.md = CHANGELOG.md
+		icon.png = icon.png
+		ManifestInfo.props = ManifestInfo.props
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EBF07B0D-5F07-47AD-95B8-9B1DA69E6E5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBF07B0D-5F07-47AD-95B8-9B1DA69E6E5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBF07B0D-5F07-47AD-95B8-9B1DA69E6E5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBF07B0D-5F07-47AD-95B8-9B1DA69E6E5E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

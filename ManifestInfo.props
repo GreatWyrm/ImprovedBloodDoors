@@ -1,0 +1,13 @@
+<Project>
+    <PropertyGroup>
+        <TSName>ImprovedBloodDoors</TSName>
+        <TSAuthor>Giginss</TSAuthor>
+        <TSVersion>0.1.0</TSVersion> <!-- TSVersion empty = GitInfo used instead (if available; check nuget) -->
+        <TSWebsite>None</TSWebsite>
+        <TSDescription>A rundown plugin to make it easier to work with blood doors</TSDescription>
+    </PropertyGroup>
+    <ItemGroup>
+        <TSDependencyStrings Include="BepInEx-BepInExPack_GTFO-3.2.4" InProject="false" />
+        <TSDependencyStrings Include="dakkhuza-MTFO-4.6.3" InProject="false" />
+    </ItemGroup>
+</Project>
