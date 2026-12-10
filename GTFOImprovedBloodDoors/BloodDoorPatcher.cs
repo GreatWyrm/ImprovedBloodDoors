@@ -70,12 +70,13 @@ public class BloodDoorPatcher
 
     private static void QueueBloodDoorSpawning(AIG_CourseNode spawnRoom, Vector3 baseSpawnPos, Vector3 gateCrossingVec, BloodDoorOverride overrideData)
     {
-
         List<uint> enemiesToSpawnNextToDoor = GetEnemyIdsToSpawn(overrideData.EnemiesOnDoor);
         List<uint> enemiesToSpawnInRoom = GetEnemyIdsToSpawn(overrideData.EnemiesInRoom);
+        string doorValues = string.Join(", ", enemiesToSpawnNextToDoor);
+        string roomValues = string.Join(", ", enemiesToSpawnInRoom);
         
-        BloodDoorOverridesPlugin.L.LogInfo($"Door Spawn enemies count: {enemiesToSpawnNextToDoor.Count}, value {enemiesToSpawnInRoom}");
-        BloodDoorOverridesPlugin.L.LogInfo($"Room Spawn enemies count: {enemiesToSpawnInRoom.Count}, value {enemiesToSpawnInRoom}");
+        BloodDoorOverridesPlugin.L.LogInfo($"Door Spawn enemies count: {enemiesToSpawnNextToDoor.Count}, value {doorValues}");
+        BloodDoorOverridesPlugin.L.LogInfo($"Room Spawn enemies count: {enemiesToSpawnInRoom.Count}, value {roomValues}");
         
         // Calculate spawns along the gate crossing line
         List<Vector3> lineSpawnPositions = new();
