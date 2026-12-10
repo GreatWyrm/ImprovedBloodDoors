@@ -47,3 +47,8 @@ Files are read from the `Custom/ImprovedBloodDoors` folder.
 - The door you are overriding must be marked as a blood door in LevelLayout. You only have to mark the "HasActiveEnemyWave" to true, as by default vanilla spawns will be suppressed. The enemy groups can be left as 0 in the datablock.
 - Weights 0 or less will not be rolled, and will log a warning when they are getting parsed.
 - Cost as 0 or less will cause issues. The plugin has a built-in limit of maximum spawn attempts (default 200, can be changed in the config), but still, spawning up to 200 enemies is not recommended.
+
+## Credits
+
+- Thank you to Becky for the amazing icon
+- Thank you to AuriRex for the plugin template
