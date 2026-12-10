@@ -2,7 +2,7 @@
     <PropertyGroup>
         <TSName>ImprovedBloodDoors</TSName>
         <TSAuthor>Giginss</TSAuthor>
-        <TSVersion>0.2.0</TSVersion> <!-- TSVersion empty = GitInfo used instead (if available; check nuget) -->
+        <TSVersion>0.3.0</TSVersion> <!-- TSVersion empty = GitInfo used instead (if available; check nuget) -->
         <TSWebsite>https://github.com/GreatWyrm/ImprovedBloodDoors</TSWebsite>
         <TSDescription>A rundown plugin to make it easier to work with blood doors</TSDescription>
     </PropertyGroup>

@@ -108,6 +108,34 @@ public class BloodDoorPatcher
 
     private static List<uint> GetEnemyIdsToSpawn(WeightedSpawnList spawnList)
     {
+        switch (spawnList.SpawnMethod)
+        {
+            case SpawnMethod.UseCount:
+                return GetEnemyIdsToSpawnFromRandom(spawnList);
+            case SpawnMethod.FixedAmount:
+                return GetEnemyIdsToSpawnFromFixed(spawnList);
+        }
+
+        return new List<uint>();
+    }
+
+    private static List<uint> GetEnemyIdsToSpawnFromFixed(WeightedSpawnList spawnList)
+    {
+        List<uint> enemyIds = new();
+
+        foreach (var weightedSpawn in spawnList.SpawnWeights)
+        {
+            for (int i = 0; i < weightedSpawn.FixedAmount; i++)
+            {
+                enemyIds.Add(weightedSpawn.EnemyId);
+            }
+        }
+
+        return enemyIds;
+    }
+
+    private static List<uint> GetEnemyIdsToSpawnFromRandom(WeightedSpawnList spawnList)
+    {
         int weightCount = 0;
         int attemptsLeft = BloodDoorOverridesPlugin.MAX_SPAWN_ATTEMPTS.Value;
         int totalCount = spawnList.TotalCount;

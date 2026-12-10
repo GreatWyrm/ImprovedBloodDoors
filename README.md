@@ -19,21 +19,25 @@ Files are read from the `Custom/ImprovedBloodDoors` folder.
       "SuppressVanillaSpawns": true, // If true, disables the vanilla door spawns. False will allow vanilla blood door spawning alongside the custom spawns
       "EnemiesOnDoor": { // The possible enemies to spawn next to the door.
         "TotalCount": 10, // Total 'points' count that this blood door will spawn from
+        "SpawnMethod": "UseCount", // What kind of spawns to do.
         "SpawnWeights": [ // A list of weighted spawns to roll from
           {
             "EnemyId": 0, // The enemy id as found in EnemyDatablock
             "Weight": 0, // The weight that this enemy has. All weights are summed together and then rolled from. 
-            "CostToSpawn": 1 // The point cost to spawn this enemy. 
+            "CostToSpawn": 1, // The point cost to spawn this enemy.
+            "FixedAmount": 5 // The amount of enemies of this type to spawn, if the spawnmethod is 'FixedAmount'
           }
         ]
       },
       "EnemiesInRoom": { // Same format as the EnemiesOnDoor, but this will spawn enemies in the room instead
         "TotalCount": 10,
+        "SpawnMethod": "FixedAmount"
         "SpawnWeights": [
           {
             "EnemyId": 0,
             "Weight": 0,
-            "CostToSpawn": 1
+            "CostToSpawn": 1,
+            "FixedAmount": 1
           }
         ]
       }
