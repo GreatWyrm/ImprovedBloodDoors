@@ -9,7 +9,7 @@ using LevelGeneration;
 using SNetwork;
 using UnityEngine;
 
-namespace GTFOImprovedBloodDoors;
+namespace GTFOImprovedBloodDoors.Patches;
 
 [HarmonyPatch]
 public class BloodDoorPatcher
@@ -72,11 +72,9 @@ public class BloodDoorPatcher
     {
         List<uint> enemiesToSpawnNextToDoor = GetEnemyIdsToSpawn(overrideData.EnemiesOnDoor);
         List<uint> enemiesToSpawnInRoom = GetEnemyIdsToSpawn(overrideData.EnemiesInRoom);
-        string doorValues = string.Join(", ", enemiesToSpawnNextToDoor);
-        string roomValues = string.Join(", ", enemiesToSpawnInRoom);
         
-        BloodDoorOverridesPlugin.L.LogInfo($"Door Spawn enemies count: {enemiesToSpawnNextToDoor.Count}, value {doorValues}");
-        BloodDoorOverridesPlugin.L.LogInfo($"Room Spawn enemies count: {enemiesToSpawnInRoom.Count}, value {roomValues}");
+        BloodDoorOverridesPlugin.L.LogInfo($"Door Spawn enemies count: {enemiesToSpawnNextToDoor.Count}, value {string.Join(", ", enemiesToSpawnNextToDoor)}");
+        BloodDoorOverridesPlugin.L.LogInfo($"Room Spawn enemies count: {enemiesToSpawnInRoom.Count}, value {string.Join(", ", enemiesToSpawnInRoom)}");
         
         // Calculate spawns along the gate crossing line
         List<Vector3> lineSpawnPositions = new();
@@ -90,20 +88,22 @@ public class BloodDoorPatcher
             lineSpawnPositions.Add(baseOffset + step * i);
         }
 
-        foreach (var enemyId in enemiesToSpawnNextToDoor)
+        List<Vector3> enemyPositionsNextToDoor = new(enemiesToSpawnNextToDoor.Count);
+        List<Vector3> enemyPositionsInRoom = new(enemiesToSpawnInRoom.Count);
+
+        for (int i = 0; i < enemiesToSpawnNextToDoor.Count; i++)
         {
-            var randomLook = Random.insideUnitCircle;
-            var quaternion = Quaternion.LookRotation(new Vector3(randomLook.x, 0.0f, randomLook.y), Vector3.up);
             Vector3 chosenPos = lineSpawnPositions[System.Random.Shared.Next(lineSpawnPositions.Count)];
-            
-            EnemyAllocator.Current.SpawnEnemy(enemyId, spawnRoom, AgentMode.Agressive, chosenPos, quaternion);
+            enemyPositionsNextToDoor.Add(chosenPos);
+        }
+
+        for (int i = 0; i < enemiesToSpawnInRoom.Count; i++)
+        {
+            enemyPositionsInRoom.Add(spawnRoom.GetRandomPositionInside());
         }
         
-        foreach (var enemyId in enemiesToSpawnInRoom)
-        {
-            var randomLook = Random.insideUnitCircle;
-            EnemyAllocator.Current.SpawnEnemy(enemyId, spawnRoom, AgentMode.Agressive, spawnRoom.GetRandomPositionInside(), Quaternion.LookRotation(new Vector3(randomLook.x, 0.0f, randomLook.y), Vector3.up));
-        }
+        EnemyAllocatorPatcher.QueueBloodDoorSpawn(new QueuedBloodDoorSpawns(enemiesToSpawnNextToDoor, enemyPositionsNextToDoor, spawnRoom));
+        EnemyAllocatorPatcher.QueueBloodDoorSpawn(new QueuedBloodDoorSpawns(enemiesToSpawnInRoom, enemyPositionsInRoom, spawnRoom));
     }
 
     private static List<uint> GetEnemyIdsToSpawn(WeightedSpawnList spawnList)
@@ -122,8 +122,9 @@ public class BloodDoorPatcher
     private static List<uint> GetEnemyIdsToSpawnFromFixed(WeightedSpawnList spawnList)
     {
         List<uint> enemyIds = new();
+        var filteredList = spawnList.FilterFromConditions();
 
-        foreach (var weightedSpawn in spawnList.SpawnWeights)
+        foreach (var weightedSpawn in filteredList)
         {
             for (int i = 0; i < weightedSpawn.FixedAmount; i++)
             {
@@ -140,8 +141,9 @@ public class BloodDoorPatcher
         int attemptsLeft = BloodDoorOverridesPlugin.MAX_SPAWN_ATTEMPTS.Value;
         int totalCount = spawnList.TotalCount;
         List<uint> enemyIds = new();
+        var filteredList = spawnList.FilterFromConditions();
 
-        foreach (var weightedSpawn in spawnList.SpawnWeights)
+        foreach (var weightedSpawn in filteredList)
         {
             if (weightedSpawn.Weight <= 0)
             {

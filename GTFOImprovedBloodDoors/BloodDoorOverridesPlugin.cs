@@ -34,12 +34,15 @@ public class BloodDoorOverridesPlugin : BasePlugin
     private static readonly Harmony _harmony = new(GUID);
     private static readonly Dictionary<uint, BloodDoorOverrideData> OverrideDefinitions = new ();
     public static ConfigEntry<int> MAX_SPAWN_ATTEMPTS;
+    public static ConfigEntry<double> SPAWN_DELAY;
     
     public override void Load()
     {
         L = Log;
 
         MAX_SPAWN_ATTEMPTS = Config.Bind<int>("Base Config", "Max Spawn Attempts", 200, "How many enemies the blood door will attempt to spawn (independent cap for both the enemies next to the door and the enemies in the room)");
+        SPAWN_DELAY =
+            Config.Bind<double>("Base Config", "Enemy Spawn Delay", 0.02, "The minimum time in between spawns. Spawns are tried once per frame, so a delay of 0 or less will have the spawn attempts at the once per frame rate.");
         
         _harmony.PatchAll(Assembly.GetExecutingAssembly());
         if (MTFOPathAPI.HasCustomPath)

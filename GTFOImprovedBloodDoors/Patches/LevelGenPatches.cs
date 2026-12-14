@@ -3,7 +3,7 @@ using HarmonyLib;
 using LevelGeneration;
 using UnityEngine;
 
-namespace GTFOImprovedBloodDoors;
+namespace GTFOImprovedBloodDoors.Patches;
 
 [HarmonyPatch]
 public class LevelGenPatches

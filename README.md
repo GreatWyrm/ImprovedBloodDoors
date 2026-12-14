@@ -26,6 +26,10 @@ Files are read from the `Custom/ImprovedBloodDoors` folder.
             "Weight": 0, // The weight that this enemy has. All weights are summed together and then rolled from. 
             "CostToSpawn": 1, // The point cost to spawn this enemy.
             "FixedAmount": 5 // The amount of enemies of this type to spawn, if the spawnmethod is 'FixedAmount'
+            "Condition": { // An optional condition attached to this spawn weight. Behaves the same as in WardenObjectiveEvents, if the comparison evaluates to false, this spawn weight cannot be rolled when picking enemies
+              "ConditionIndex": -1,
+              "IsTrue": false
+            }
           }
         ]
       },
@@ -37,7 +41,11 @@ Files are read from the `Custom/ImprovedBloodDoors` folder.
             "EnemyId": 0,
             "Weight": 0,
             "CostToSpawn": 1,
-            "FixedAmount": 1
+            "FixedAmount": 1,
+            "Condition": { 
+              "ConditionIndex": 0,
+              "IsTrue": true
+            }
           }
         ]
       }
