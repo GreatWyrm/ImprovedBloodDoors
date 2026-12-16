@@ -58,6 +58,7 @@ Files are read from the `Custom/ImprovedBloodDoors` folder.
 
 - Weights 0 or less will not be rolled, and will log a warning when they are getting parsed.
 - Cost as 0 or less will cause issues. The plugin has a built-in limit of maximum spawn attempts (default 200, can be changed in the config), but still, spawning up to 200 enemies is not recommended.
+- Each level definition must be its own separate file
 
 ## Credits
 

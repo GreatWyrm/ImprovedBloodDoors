@@ -1,4 +1,6 @@
 # Changelog
+## v1.0.0
+* Added LiveEdit support
 ## v0.4.0
 * Added a spawn delay config parameter to not spawn everything at once
 * Added WorldEventConditions as a possible parameter to control what possible enemies can spawn through world event conditions
